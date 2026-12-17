@@ -1,0 +1,19 @@
+{
+  "name": "ace-arena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-based multiplayer arena FPS with Google auth, coins, weapons and ELO.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "firebase-admin": "^13.0.2",
+    "socket.io": "^4.8.1"
+  }
+}

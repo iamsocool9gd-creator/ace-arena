@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d16">
+  <title>ACE ARENA — Competitive FPS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}
+  </script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">A</span><span>ACE<span class="brand-accent">ARENA</span><small>COMPETITIVE COMBAT</small></span></a>
+    <div class="top-right">
+      <div class="wallet"><span>◈</span><strong id="coin-count">0</strong><small>COINS</small></div>
+      <div id="account-area"><button class="btn btn-google" id="signin-btn">Sign in with Google</button></div>
+    </div>
+  </header>
+
+  <main id="lobby" class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> SEASON 01 · LIVE</div>
+        <h1>ENTER THE<br><span>ARENA.</span></h1>
+        <p>Out-aim. Outplay. Climb the ranks. Earn coins, unlock your arsenal, and prove you're the best.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-large" id="cpu-play">PLAY VS CPU <span>→</span></button>
+          <button class="btn btn-outline btn-large" id="multi-play">1V1 MULTIPLAYER</button>
+        </div>
+        <div class="quick-stats">
+          <div><strong id="stat-elo">1000</strong><small>YOUR ELO</small></div>
+          <div><strong id="stat-wins">0</strong><small>WINS</small></div>
+          <div><strong id="stat-losses">0</strong><small>LOSSES</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="art-grid"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-soldier"><div class="soldier-head"></div><div class="soldier-body"></div><div class="soldier-gun"></div></div>
+        <div class="art-tag tag-top">01 / COMBAT READY</div><div class="art-tag tag-bottom">NO RESPAWNS. NO EXCUSES.</div>
+      </div>
+    </section>
+
+    <section class="rank-strip">
+      <div><small>YOUR CURRENT RANK</small><strong id="rank-name">BRONZE</strong></div>
+      <div class="rank-track"><div id="rank-progress" class="rank-progress"></div></div>
+      <div class="rank-elo"><strong id="rank-elo">1000</strong><small> ELO</small></div>
+      <button class="text-btn" id="rank-info">RANK SYSTEM ↗</button>
+    </section>
+
+
+    <section class="battle-pass panel">
+      <div class="bp-head">
+        <div><span class="eyebrow">SEASON 01 · NEON FRONTIER</span><h2> BATTLE PASS</h2><p class="muted">Play matches, earn XP, and unlock rewards across 10 tiers. Reach Tier 10 to earn the exclusive NEON REAPER custom weapon.</p></div>
+        <div class="bp-season"><b>01</b><small>SEASON ONE</small></div>
+      </div>
+      <div class="bp-progress-wrap"><div class="bp-progress-copy"><strong id="bp-level">LEVEL 1</strong><span id="bp-xp">0 / 500 XP</span></div><div class="bp-progress"><i id="bp-progress-fill"></i></div></div>
+      <div class="bp-actions"><span id="bp-pass-status" class="bp-status">FREE TRACK</span><button id="bp-premium-buy" class="btn btn-primary">UNLOCK PREMIUM · ◈ 1,200</button></div>
+      <div id="battle-pass-tiers" class="bp-tiers"></div>
+      <p class="bp-footnote">Earn 250 XP for a win and 100 XP for a loss. Rewards are claimed with coins or cosmetics and saved to your account.</p>
+    </section>
+
+    <section class="social-grid">
+      <div class="panel social-panel">
+        <div class="section-heading"><div><span class="eyebrow">PARTY UP</span><h2>FRIENDS LOBBY</h2></div><span class="panel-icon">◎</span></div>
+        <div class="friend-add"><input id="friend-name" maxlength="40" placeholder="Enter exact player display name"><button class="btn btn-primary" id="add-friend">ADD FRIEND</button></div>
+        <div id="friends-list" class="friends-list"><p class="muted">Sign in to load your friends.</p></div>
+        <div id="friend-invites" class="friend-invites"></div>
+      </div>
+      <div class="panel social-panel">
+        <div class="section-heading"><div><span class="eyebrow">GLOBAL RANKINGS</span><h2>LEADERBOARD</h2></div><span class="panel-icon">♛</span></div>
+        <div id="leaderboard-list" class="leaderboard-list"><p class="muted">Loading rankings…</p></div>
+      </div>
+      <div class="panel social-panel crate-panel">
+        <div class="section-heading"><div><span class="eyebrow">CUSTOMIZE YOUR LOADOUT</span><h2>SKIN CRATES</h2></div><span class="panel-icon">✧</span></div>
+        <p class="muted">Ten themed crates. Each one has its own exclusive drop pool, from tactical finishes to cosmic legendaries.</p>
+        <div id="crate-grid" class="crate-grid"><p class="muted">Loading crate vault…</p></div>
+        <div id="crate-result" class="crate-result"></div>
+        <div class="skin-inventory"><small>YOUR SKINS</small><div id="skin-list">Sign in to view your collection.</div></div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <div class="panel loadout-panel">
+        <div class="section-heading"><div><span class="eyebrow">YOUR ARSENAL</span><h2>WEAPON SHOP</h2></div><span class="panel-icon">⌁</span></div>
+        <p class="muted">Build your loadout with coins earned from victories.</p>
+        <div id="weapon-list" class="weapon-list"></div>
+        <div class="weapon-customizer rivals-customizer">
+          <div class="customizer-heading"><div><span class="eyebrow">LOADOUT WORKSHOP</span><h3>WEAPON CUSTOMIZATION</h3></div><span class="customizer-count">ACE ARMORY <b>01</b></span></div>
+          <div class="customizer-tabs"><span class="active">WEAPONS</span><span>SKINS</span><span>LOADOUT</span></div>
+          <div class="rivals-custom-layout">
+            <aside class="custom-weapon-rail"><small class="rail-label">YOUR WEAPONS</small><div id="custom-weapon-list" class="custom-weapon-list"></div></aside>
+            <section class="custom-preview-stage">
+              <div class="preview-topline"><span>WEAPON PREVIEW</span><span id="custom-equipped-skin">DEFAULT FINISH</span></div>
+              <div id="weapon-preview" class="weapon-preview"><span>⌁</span></div>
+              <div class="preview-caption"><div><small>SELECTED WEAPON</small><strong id="custom-weapon-name">SIDEARM</strong></div><span class="preview-ready">● READY</span></div>
+              <div class="preview-statline"><span>FINISH <b id="custom-finish-name">STANDARD</b></span><span>RARITY <b>COLLECTIBLE</b></span></div>
+            </section>
+            <section class="custom-skins-stage"><div class="custom-skin-heading"><div><small>YOUR COLLECTION</small><strong>OWNED SKINS</strong></div><span id="custom-skin-count">0 ITEMS</span></div><div id="custom-skin-grid" class="custom-skin-grid"><p class="muted">Sign in and unlock skins from crates.</p></div></section>
+          </div>
+          <p class="customizer-note">Select a weapon, then choose a finish from your collection. Skins save separately for each weapon.</p>
+        </div>
+      </div>
+      <div class="panel how-panel">
+        <span class="eyebrow">GET IN THE FIGHT</span><h2>HOW TO PLAY</h2>
+        <div class="how-row"><b>01</b><div><strong>Choose your battle</strong><small>Practice against CPU or queue for a live 1v1.</small></div></div>
+        <div class="how-row"><b>02</b><div><strong>Win coins</strong><small>Victories reward coins. Spend them on new weapons.</small></div></div>
+        <div class="how-row"><b>03</b><div><strong>Climb ELO</strong><small>Beat stronger opponents to rise through the ranks.</small></div></div>
+        <div class="difficulty">
+          <label for="difficulty">CPU DIFFICULTY</label>
+          <select id="difficulty"><option value="easy">EASY</option><option value="normal" selected>NORMAL</option><option value="hard">HARD</option><option value="expert">EXPERT</option><option value="elite">ELITE</option></select>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="game-screen" class="game-screen hidden">
+    <div id="game-mount"></div>
+    <div class="game-hud">
+      <div class="hud-top"><div class="hud-mode" id="match-mode">CPU SKIRMISH</div><div class="hud-score"><span id="player-score">0</span><i>—</i><span id="enemy-score">0</span></div><button id="leave-game" class="btn btn-small btn-outline">LEAVE MATCH</button></div>
+      <div class="hud-bottom"><div class="health-box"><small>HEALTH</small><strong id="health-value">100</strong><div class="health-bar"><span id="health-fill"></span></div></div><div class="crosshair">+</div><div class="weapon-hud"><small id="weapon-hud-name">SIDEARM</small><strong id="ammo-value">12 / ∞</strong></div></div>
+      <div id="game-message" class="game-message"></div>
+      <button id="emote-toggle" class="emote-toggle" type="button">✦ EMOTES <kbd>B</kbd></button>
+      <div id="emote-wheel" class="emote-wheel hidden"><div class="emote-wheel-title">ICONIC DANCES · QUICK PICK</div><div class="emote-options"><button data-emote="orange-justice" data-emoji="🍊" data-label="ORANGE JUSTICE">🍊<small>ORANGE JUSTICE</small></button><button data-emote="take-the-l" data-emoji="🅻" data-label="TAKE THE L">🅻<small>TAKE THE L</small></button><button data-emote="floss" data-emoji="🕺" data-label="FLOSS">🕺<small>FLOSS</small></button><button data-emote="best-mates" data-emoji="🤝" data-label="BEST MATES">🤝<small>BEST MATES</small></button><button data-emote="electro-shuffle" data-emoji="⚡" data-label="ELECTRO SHUFFLE">⚡<small>ELECTRO SHUFFLE</small></button><button data-emote="robot" data-emoji="🤖" data-label="ROBOT">🤖<small>ROBOT</small></button></div></div>
+      <div id="emote-toast" class="emote-toast"></div>
+      <div id="kill-fx" class="kill-fx hidden"><span class="kill-fx-kicker">ELIMINATION</span><strong id="kill-fx-title">ELIMINATED</strong><small id="kill-fx-subtitle">CLEAN FINISH</small></div>
+    </div>
+    <div id="start-overlay" class="start-overlay"><div class="start-card"><span class="eyebrow">MATCH READY</span><h2 id="start-title">LOCK IN.</h2><p id="start-desc">Click below to enter the arena. Click the game to capture your mouse.</p><button id="start-match" class="btn btn-primary btn-large">DEPLOY →</button></div></div>
+    <div id="end-overlay" class="start-overlay hidden"><div class="start-card"><span class="eyebrow">MATCH COMPLETE</span><h2 id="end-title">VICTORY</h2><p id="end-desc">Rewards and rating updated.</p><button id="return-lobby" class="btn btn-primary btn-large">RETURN TO LOBBY</button></div></div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+  <footer><span>ACE ARENA <b>© 2026</b></span><span>PLAY FAIR. FIGHT HARD.</span></footer>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
